@@ -1,4 +1,11 @@
+"use client";
+
+import { useState } from "react";
+
 export default function Navbar() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openMobileSection, setOpenMobileSection] = useState(null);
+
   const pluskwyCities = [
     {
       name: "Pluskwy Stalowa Wola",
@@ -85,6 +92,10 @@ export default function Navbar() {
     { name: "Dla Firm", href: "/uslugi/dlafirm" },
     { name: "Blog", href: "/blog" },
   ];
+
+  const toggleMobileSection = (section) => {
+    setOpenMobileSection((prev) => (prev === section ? null : section));
+  };
 
 const container = "mx-auto w-full max-w-7xl px-1 lg:px-4";
   return (
@@ -271,7 +282,211 @@ href="#cennik"
  ZOBACZ CENY
 </a>
             </nav>
+
+            {/* MOBILE HAMBURGER BUTTON */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Otwórz menu"
+              aria-expanded={mobileMenuOpen}
+              className="ml-auto flex h-10 w-10 items-center justify-center rounded-lg text-slate-700 transition-colors hover:bg-slate-100 lg:hidden"
+            >
+              {mobileMenuOpen ? (
+                <svg
+                  className="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              ) : (
+                <svg
+                  className="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                </svg>
+              )}
+            </button>
           </div>
+        </div>
+
+        {/* MOBILE MENU PANEL */}
+        <div
+          className={`lg:hidden overflow-hidden border-t border-slate-200 bg-white transition-all duration-300 ${
+            mobileMenuOpen ? "max-h-[85vh] overflow-y-auto opacity-100" : "max-h-0 opacity-0"
+          }`}
+        >
+          <nav className="flex flex-col gap-1 px-4 py-4">
+            <a
+              href="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-lg px-3 py-2.5 text-[15px] font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-blue-600"
+            >
+              Home
+            </a>
+
+            {/* PLUSKWY - MOBILE ACCORDION */}
+            <div className="border-b border-slate-100">
+              <button
+                type="button"
+                onClick={() => toggleMobileSection("pluskwy")}
+                className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-[15px] font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-blue-600"
+              >
+                Pluskwy
+                <svg
+                  className={`h-4 w-4 transition-transform duration-200 ${
+                    openMobileSection === "pluskwy" ? "rotate-180" : ""
+                  }`}
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+
+              <div
+                className={`flex flex-col overflow-hidden transition-all duration-200 ${
+                  openMobileSection === "pluskwy" ? "max-h-[600px] pb-2" : "max-h-0"
+                }`}
+              >
+                {pluskwyCities.map((city) => (
+                  <a
+                    key={city.name}
+                    href={city.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="rounded-lg px-6 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-blue-600"
+                  >
+                    {city.name}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* USŁUGI - MOBILE ACCORDION */}
+            <div className="border-b border-slate-100">
+              <button
+                type="button"
+                onClick={() => toggleMobileSection("uslugi")}
+                className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-[15px] font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-blue-600"
+              >
+                Usługi
+                <svg
+                  className={`h-4 w-4 transition-transform duration-200 ${
+                    openMobileSection === "uslugi" ? "rotate-180" : ""
+                  }`}
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+
+              <div
+                className={`flex flex-col overflow-hidden transition-all duration-200 ${
+                  openMobileSection === "uslugi" ? "max-h-[400px] pb-2" : "max-h-0"
+                }`}
+              >
+                {services.map((service) => (
+                  <a
+                    key={service.name}
+                    href={service.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="rounded-lg px-6 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-blue-600"
+                  >
+                    {service.name}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* PORADNIK - MOBILE ACCORDION */}
+            <div className="border-b border-slate-100">
+              <button
+                type="button"
+                onClick={() => toggleMobileSection("poradnik")}
+                className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-[15px] font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-blue-600"
+              >
+                Poradnik
+                <svg
+                  className={`h-4 w-4 transition-transform duration-200 ${
+                    openMobileSection === "poradnik" ? "rotate-180" : ""
+                  }`}
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+
+              <div
+                className={`flex flex-col overflow-hidden transition-all duration-200 ${
+                  openMobileSection === "poradnik" ? "max-h-[600px] pb-2" : "max-h-0"
+                }`}
+              >
+                {poradnik.map((item) => (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="rounded-lg px-6 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-blue-600"
+                  >
+                    {item.name}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {links.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg px-3 py-2.5 text-[15px] font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-blue-600"
+              >
+                {link.name}
+              </a>
+            ))}
+
+            <a
+              href="#cennik"
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-2 rounded-xl bg-blue-600 px-4 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+            >
+              ZOBACZ CENY
+            </a>
+          </nav>
         </div>
       </header>
     
