@@ -3,8 +3,8 @@
 import { useState } from "react";
 
 export default function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [openMobileSection, setOpenMobileSection] = useState(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [openMobileSection, setOpenMobileSection] = useState<string | null>(null);
 
   const pluskwyCities = [
     {
@@ -93,7 +93,7 @@ export default function Navbar() {
     { name: "Blog", href: "/blog" },
   ];
 
-  const toggleMobileSection = (section) => {
+  const toggleMobileSection = (section: string) => {
     setOpenMobileSection((prev) => (prev === section ? null : section));
   };
 
